@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Обсуждения TurboWarp+</title>
+  <style>
+    body { font-family: sans-serif; background: #18181b; color: #fff; margin: 0; padding: 20px; }
+    .container { max-width: 800px; margin: auto; }
+    h1 { color: #ff4c4c; }
+    .nav { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+    button { background: #ff4c4c; color: #fff; border: none; padding: 12px 18px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+    button:hover { background: #e03e3e; }
+    .tab { display: none; background: #27272a; padding: 20px; border-radius: 10px; }
+    .tab.active { display: block; }
+    textarea { width: 100%; height: 220px; background: #111; color: #0fbd8c; border: 1px solid #444; border-radius: 6px; padding: 10px; font-family: monospace; }
+    .nick-list li { padding: 6px 0; border-bottom: 1px solid #3f3f46; }
+    .chat-box { height: 200px; overflow-y: auto; background: #111; padding: 10px; border-radius: 6px; margin-bottom: 10px; }
+    input { padding: 10px; border-radius: 6px; border: none; width: 70%; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>🚀 Обсуждения TurboWarp+</h1>
+  <div class="nav">
+    <button onclick="openTab('chat')">💬 Чат</button>
+    <button onclick="openTab('code')">🧩 Получить код блоков</button>
+    <button onclick="openTab('nicks')">👥 Ники команды</button>
+  </div>
+
+  <!-- Вкладка Чат -->
+  <div id="chat" class="tab active">
+    <h2>Чат разработки</h2>
+    <div class="chat-box" id="messages">
+      <div><b>Ykhin:</b> Добро пожаловать в центр разработки TurboWarp+!</div>
+      <div><b>Turbowarpplus:</b> Предлагайте идеи для новых блоков!</div>
+    </div>
+    <input type="text" id="msgInput" placeholder="Напишите сообщение...">
+    <button onclick="sendMsg()">Отправить</button>
+  </div>
+
+  <!-- Вкладка Код блоков -->
+  <div id="code" class="tab">
+    <h2>Код расширения TurboWarp+ (как на картинке)</h2>
+    <p>Скопируйте код и вставьте в TurboWarp: <b>Расширения → Пользовательское расширение → Текст</b> (включите «Запустить без песочницы»):</p>
+    <textarea id="extCode" readonly>class TurboWarpPlus {
+  getInfo() {
+    return {
+      id: 'turbowarpplus',
+      name: 'TurboWarp+',
+      color1: '#0fbd8c',
+      blocks: [
+        { opcode: 'timestamp', blockType: Scratch.BlockType.REPORTER, text: 'текущая метка времени' },
+        { opcode: 'formatTime', blockType: Scratch.BlockType.REPORTER, text: 'формат [TS]', arguments: { TS: { type: Scratch.ArgumentType.NUMBER, defaultValue: 1757578839717 } } },
+        { opcode: 'copyText', blockType: Scratch.BlockType.COMMAND, text: 'скопировать [TEXT] в буфер', arguments: { TEXT: { type: Scratch.ArgumentType.STRING, defaultValue: 'Привет из TurboWarp+' } } },
+        { opcode: 'randomHex', blockType: Scratch.BlockType.REPORTER, text: 'случайный цвет hex' },
+        { opcode: 'notify', blockType: Scratch.BlockType.COMMAND, text: 'показать уведомление [MSG] на [SEC] сек', arguments: { MSG: { type: Scratch.ArgumentType.STRING, defaultValue: 'Готово!' }, SEC: { type: Scratch.ArgumentType.NUMBER, defaultValue: 2 } } }
+      ]
+    };
+  }
+  timestamp() { return Date.now(); }
+  formatTime(args) { return new Date(Number(args.TS)).toLocaleString('ru-RU'); }
+  copyText(args) { navigator.clipboard.writeText(String(args.TEXT)); }
+  randomHex() { return '#' + Math.floor(Math.random()*16777215).toString(16).padStart(6, '0'); }
+  notify(args) {
+    const div = document.createElement('div');
+    div.textContent = args.MSG;
+    Object.assign(div.style, { position:'fixed', bottom:'20px', right:'20px', background:'#0fbd8c', color:'#fff', padding:'12px 20px', borderRadius:'8px', zIndex:9999 });
+    document.body.appendChild(div);
+    setTimeout(() => div.remove(), Number(args.SEC) * 1000);
+  }
+}
+Scratch.extensions.register(new TurboWarpPlus());</textarea>
+    <br><br>
+    <button onclick="navigator.clipboard.writeText(document.getElementById('extCode').value)">📋 Скопировать код</button>
+  </div>
+
+  <!-- Вкладка Ники -->
+  <div id="nicks" class="tab">
+    <h2>Участники разработки</h2>
+    <ul class="nick-list">
+      <li>👑 <b>Ykhin</b> — Организатор студии</li>
+      <li>🛠️ <b>Turbowarpplus</b> — Официальный аккаунт разработки</li>
+      <li>⭐ <b>Alexis99989</b> — Первый подписчик и помощник</li>
+      <li>⭐ <b>seregaxp2015</b> — Менеджер / Разработчик</li>
+      <li>⭐ <b>german_kadymov</b> — Менеджер</li>
+      <li>💻 <b>7T-T7</b> — Куратор</li>
+      <li>💻 <b>supersanic300</b> — Куратор</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+  function openTab(id) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+  function sendMsg() {
+    const input = document.getElementById('msgInput');
+    if (!input.value.trim()) return;
+    const box = document.getElementById('messages');
+    box.innerHTML += `<div><b>Гость:</b> ${input.value.replace(/</g, '&lt;')}</div>`;
+    input.value = '';
+  }
+</script>
+</body>
+</html>
