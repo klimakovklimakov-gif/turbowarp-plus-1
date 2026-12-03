@@ -8,39 +8,40 @@
     .container { max-width: 800px; margin: auto; }
     h1 { color: #ff4c4c; }
     .nav { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
-    button { background: #ff4c4c; color: #fff; border: none; padding: 12px 18px; border-radius: 8px; cursor: pointer; font-weight: bold; }
-    button:hover { background: #e03e3e; }
+    button, .btn-link { background: #ff4c4c; color: #fff; border: none; padding: 12px 18px; border-radius: 8px; cursor: pointer; font-weight: bold; text-decoration: none; display: inline-block; font-size: 14px; }
+    button:hover, .btn-link:hover { background: #e03e3e; }
     .tab { display: none; background: #27272a; padding: 20px; border-radius: 10px; }
     .tab.active { display: block; }
-    textarea { width: 100%; height: 220px; background: #111; color: #0fbd8c; border: 1px solid #444; border-radius: 6px; padding: 10px; font-family: monospace; }
-    .nick-list li { padding: 6px 0; border-bottom: 1px solid #3f3f46; }
-    .chat-box { height: 200px; overflow-y: auto; background: #111; padding: 10px; border-radius: 6px; margin-bottom: 10px; }
-    input { padding: 10px; border-radius: 6px; border: none; width: 70%; }
+    textarea { width: 100%; height: 220px; background: #111; color: #0fbd8c; border: 1px solid #444; border-radius: 6px; padding: 10px; font-family: monospace; box-sizing: border-box; }
+    .nick-list { list-style: none; padding: 0; }
+    .nick-list li { padding: 10px 0; border-bottom: 1px solid #3f3f46; }
+    .nick-list a { color: #ff6b6b; text-decoration: none; font-weight: bold; }
+    .nick-list a:hover { text-decoration: underline; }
+    .info-box { background: #111; padding: 15px; border-radius: 8px; border-left: 4px solid #ff4c4c; margin-bottom: 15px; line-height: 1.5; }
   </style>
 </head>
 <body>
 <div class="container">
   <h1>🚀 Обсуждения TurboWarp+</h1>
   <div class="nav">
-    <button onclick="openTab('chat')">💬 Чат</button>
+    <button onclick="openTab('discuss')">💬 Обсуждения (Scratch)</button>
     <button onclick="openTab('code')">🧩 Получить код блоков</button>
     <button onclick="openTab('nicks')">👥 Ники команды</button>
   </div>
 
-  <!-- Вкладка Чат -->
-  <div id="chat" class="tab active">
-    <h2>Чат разработки</h2>
-    <div class="chat-box" id="messages">
-      <div><b>Ykhin:</b> Добро пожаловать в центр разработки TurboWarp+!</div>
-      <div><b>Turbowarpplus:</b> Предлагайте идеи для новых блоков!</div>
+  <!-- Вкладка Обсуждения (безопасно для правил Scratch) -->
+  <div id="discuss" class="tab active">
+    <h2>Центр обсуждений разработки</h2>
+    <div class="info-box">
+      👋 Добро пожаловать на официальную страницу проекта <b>TurboWarp+</b>!<br>
+      Все идеи для новых блоков, баг-репорты и заявки на вступление в команду принимаются напрямую в нашей студии на Scratch:
     </div>
-    <input type="text" id="msgInput" placeholder="Напишите сообщение...">
-    <button onclick="sendMsg()">Отправить</button>
+    <a class="btn-link" href="https://mit.edu" target="_blank">🔗 Перейти в профиль организатора (Ykhin)</a>
   </div>
 
   <!-- Вкладка Код блоков -->
   <div id="code" class="tab">
-    <h2>Код расширения TurboWarp+ (как на картинке)</h2>
+    <h2>Код расширения TurboWarp+</h2>
     <p>Скопируйте код и вставьте в TurboWarp: <b>Расширения → Пользовательское расширение → Текст</b> (включите «Запустить без песочницы»):</p>
     <textarea id="extCode" readonly>class TurboWarpPlus {
   getInfo() {
@@ -71,20 +72,20 @@
 }
 Scratch.extensions.register(new TurboWarpPlus());</textarea>
     <br><br>
-    <button onclick="navigator.clipboard.writeText(document.getElementById('extCode').value)">📋 Скопировать код</button>
+    <button id="copyBtn" onclick="copyCode()">📋 Скопировать код</button>
   </div>
 
   <!-- Вкладка Ники -->
   <div id="nicks" class="tab">
     <h2>Участники разработки</h2>
     <ul class="nick-list">
-      <li>👑 <b>Ykhin</b> — Организатор студии</li>
-      <li>🛠️ <b>Turbowarpplus</b> — Официальный аккаунт разработки</li>
-      <li>⭐ <b>Alexis99989</b> — Первый подписчик и помощник</li>
-      <li>⭐ <b>seregaxp2015</b> — Менеджер / Разработчик</li>
-      <li>⭐ <b>german_kadymov</b> — Менеджер</li>
-      <li>💻 <b>7T-T7</b> — Куратор</li>
-      <li>💻 <b>supersanic300</b> — Куратор</li>
+      <li>👑 <a href="https://mit.edu" target="_blank">Ykhin</a> — Организатор студии (Host)</li>
+      <li>🛠️ <a href="https://mit.edu" target="_blank">Turbowarpplus</a> — Официальный аккаунт разработки (Менеджер)</li>
+      <li>⭐ <a href="https://mit.edu" target="_blank">Alexis99989</a> — Первый подписчик и помощник (Менеджер)</li>
+      <li>⭐ <a href="https://mit.edu" target="_blank">seregaxp2015</a> — Разработчик (Менеджер)</li>
+      <li>⭐ <a href="https://mit.edu" target="_blank">german_kadymov</a> — Менеджер</li>
+      <li>💻 <a href="https://mit.edu" target="_blank">7T-T7</a> — Куратор</li>
+      <li>💻 <a href="https://mit.edu" target="_blank">supersanic300</a> — Куратор</li>
     </ul>
   </div>
 </div>
@@ -94,12 +95,11 @@ Scratch.extensions.register(new TurboWarpPlus());</textarea>
     document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
     document.getElementById(id).classList.add('active');
   }
-  function sendMsg() {
-    const input = document.getElementById('msgInput');
-    if (!input.value.trim()) return;
-    const box = document.getElementById('messages');
-    box.innerHTML += `<div><b>Гость:</b> ${input.value.replace(/</g, '&lt;')}</div>`;
-    input.value = '';
+  function copyCode() {
+    navigator.clipboard.writeText(document.getElementById('extCode').value);
+    const btn = document.getElementById('copyBtn');
+    btn.textContent = '✅ Скопировано!';
+    setTimeout(() => btn.textContent = '📋 Скопировать код', 2000);
   }
 </script>
 </body>
